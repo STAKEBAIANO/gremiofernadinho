@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Urna Eletrônica</title>
+
+<style>
+body{
+  background:#d6d6d6;
+  font-family:Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+
+.urna{
+  display:flex;
+  background:#cfcfcf;
+  padding:25px;
+  border-radius:8px;
+  position:relative;
+}
+
+.tela{
+  background:white;
+  width:560px;
+  height:360px;
+  border:3px solid #999;
+  padding:20px;
+  position:relative;
+  display:flex;
+  flex-direction:row;
+  justify-content:space-between;
+}
+
+.esquerda{
+  width: 320px;
+}
+
+.titulo{font-size:18px;}
+.cargo{text-align:left;font-size:24px;margin-top:10px;}
+.numero-area{display:flex;align-items:center;margin-top:20px;}
+.numero-label{margin-right:10px;font-weight:bold;}
+.numero{
+  width:45px;height:60px;border:2px solid black;
+  font-size:40px;display:flex;align-items:center;
+  justify-content:center;margin-right:5px;
+}
+
+.info{margin-top:15px;}
+.linha {
+  display: block;
+  margin-top: 5px;
+}
+
+.label {
+  font-weight: bold;
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 4px;
+  width: auto;
+}
+
+.valor {
+  font-weight: bold;
+  display: inline-block;
+}
+
+.fotos{
+  width:200px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:flex-start;
+  margin-left: 15px;
+}
+
+.foto{
+  width:100px;
+  height:150px;
+  border:2px solid black;
+  margin-bottom:15px;
+  background:#eee;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  box-sizing: border-box;
+  padding-top:5px;
+}
+
+.foto img{
+  width:100px;
+  height:120px;
+  object-fit:cover;
+  display:block;
+}
+
+.foto::after {
+  content: attr(data-label);
+  margin-top: 3px;
+  font-size: 12px;
+  text-align: center;
+  width: 100%;
+}
+
+.instrucoes{
+  position:absolute;bottom:10px;left:20px;
+  font-size:14px;border-top:1px solid #999;
+  padding-top:6px;width:520px;
+}
+
+.assinatura{
+  position: absolute;
+  bottom:5px;
+  right:10px;
+  font-size:12px;
+  color:#555;
+}
+
+.teclado{margin-left:25px;}
+.linha-tecla{display:flex;}
+
+button{
+  width:65px;height:45px;margin:5px;
+  font-size:18px;background:#111;color:white;
+  border:none;cursor:pointer;border-radius:4px;
+}
+
+.botoes-finais{display:flex;align-items:flex-end;margin-top:10px;}
+
+.branco{
+  background:#ffffff;color:#000;border:2px solid #000;
+  width:95px;height:45px;margin-right:8px;
+  font-size:14px;font-weight:bold;
+  display:flex;justify-content:center;align-items:center;
+}
+.corrige{
+  background:#d32f2f;color:white;border:none;
+  width:95px;height:45px;margin-right:8px;
+  font-size:14px;font-weight:bold;
+  display:flex;justify-content:center;align-items:center;
+}
+.confirma{
+  background:#2e7d32;color:white;border:none;
+  width:95px;height:45px;
+  font-size:14px;font-weight:bold;
+  display:flex;justify-content:center;align-items:center;
+}
+
+.fim{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  background:white;
+  display:flex;justify-content:center;
+  align-items:center;
+  font-size:80px;font-weight:bold;
+  color:#2e7d32;display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="urna">
+
+<div class="tela" id="tela">
+
+<div class="esquerda">
+
+<div class="titulo">SEU VOTO PARA</div>
+<div class="cargo">Presidente</div>
+
+<div class="numero-area">
+  <div class="numero-label">Número:</div>
+  <div class="numero" id="n1"></div>
+  <div class="numero" id="n2"></div>
+</div>
+
+<div class="info">
+  <div class="linha"><span class="label">Nome:</span><span class="valor" id="nome"></span></div>
+  <div class="linha"><span class="label">Partido:</span><span class="valor" id="partido"></span></div>
+  <div class="linha"><span class="label">Vice-Presidente:</span><span class="valor" id="vice"></span></div>
+</div>
+
+<div class="instrucoes" id="instrucoes">
+  Aperte a tecla:<br>
+  CONFIRMA para CONFIRMAR este voto<br>
+  CORRIGE para REINICIAR este voto
+</div>
+
+<div class="fim" id="fim">FIM</div>
+
+<div class="assinatura">ELEIÇÕES FERNANDO GASPARIAN</div>
+
+</div>
+
+<div class="fotos">
+  <div class="foto" data-label="Presidente">
+    <img id="fotoPresidente" src="" alt="Foto Presidente">
+  </div>
+  <div class="foto" data-label="Vice-Presidente">
+    <img id="fotoVice" src="" alt="Foto Vice-Presidente">
+  </div>
+</div>
+
+</div>
+
+<div class="teclado">
+
+<div class="linha-tecla">
+<button onclick="digitar(1)">1</button>
+<button onclick="digitar(2)">2</button>
+<button onclick="digitar(3)">3</button>
+</div>
+
+<div class="linha-tecla">
+<button onclick="digitar(4)">4</button>
+<button onclick="digitar(5)">5</button>
+<button onclick="digitar(6)">6</button>
+</div>
+
+<div class="linha-tecla">
+<button onclick="digitar(7)">7</button>
+<button onclick="digitar(8)">8</button>
+<button onclick="digitar(9)">9</button>
+</div>
+
+<div class="linha-tecla">
+<button onclick="digitar(0)">0</button>
+</div>
+
+<div class="linha-tecla botoes-finais">
+<button class="branco" onclick="branco()">BRANCO</button>
+<button class="corrige" onclick="corrige()">CORRIGE</button>
+<button class="confirma" onclick="confirma()">CONFIRMA</button>
+</div>
+
+</div>
+
+<audio id="somUrna" src="som-urna.mp3"></audio>
+
+<script>
+let numero="";
+let votoBranco=false;
+const senhaResultados="0508"; // senha para mostrar resultados
+
+let candidatos={
+  "13": {nome:"Luiz Inacio Lula", vice:"Geraldo Alckmin", partido:"PT", fotoPresidente:"lula.jpg", fotoVice:"alckmin.jpg"},
+  "22": {nome:"Jair M Bolsonaro", vice:"Gabrielly Verissimo", partido:"PL", fotoPresidente:"bolsonaro.jpg", fotoVice:"gabrielly.jpg"},
+  "30": {nome:"BEATRIZ ALMEIDA", vice:"RICARDO LIMA", partido:"PARTIDO C", fotoPresidente:"beatriz.jpg", fotoVice:"ricardo.jpg"},
+  "41": {nome:"DIEGO COSTA", vice:"MARINA OLIVEIRA", partido:"PARTIDO D", fotoPresidente:"diego.jpg", fotoVice:"marina.jpg"},
+  "55": {nome:"ELISA FERREIRA", vice:"PEDRO MARTINS", partido:"PARTIDO E", fotoPresidente:"elisa.jpg", fotoVice:"pedro.jpg"},
+  "66": {nome:"FERNANDO ROCHA", vice:"CARLA PONTES", partido:"PARTIDO F", fotoPresidente:"fernando.jpg", fotoVice:"carla.jpg"},
+  "71": {nome:"GUSTAVO LIMA", vice:"PAULA REIS", partido:"PARTIDO G", fotoPresidente:"gustavo.jpg", fotoVice:"paula.jpg"},
+  "80": {nome:"HELENA MORAES", vice:"RAFAEL ALMEIDA", partido:"PARTIDO H", fotoPresidente:"helena.jpg", fotoVice:"rafael.jpg"}
+};
+
+let votos={"13":0,"22":0,"30":0,"41":0,"55":0,"66":0,"71":0,"80":0,"branco":0,"nulo":0};
+
+function digitar(n){
+  if(numero.length>=4) return;
+  numero+=n;
+  votoBranco=false;
+
+  // Verifica senha
+  if(numero.length===4 && numero===senhaResultados){
+    mostrarResultados();
+    numero="";
+    corrige();
+    return;
+  }
+
+  document.getElementById("n1").innerText=numero[0]||"";
+  document.getElementById("n2").innerText=numero[1]||"";
+
+  // Só mostra candidato quando tiver 2 dígitos
+  if(numero.length===2){
+    let c=candidatos[numero];
+    if(c){
+      document.getElementById("nome").innerText=c.nome;
+      document.getElementById("vice").innerText=c.vice;
+      document.getElementById("partido").innerText=c.partido;
+      document.getElementById("fotoPresidente").src=c.fotoPresidente;
+      document.getElementById("fotoVice").src=c.fotoVice;
+    } else {
+      document.getElementById("nome").innerText="VOTO NULO";
+      document.getElementById("vice").innerText="";
+      document.getElementById("partido").innerText="";
+      document.getElementById("fotoPresidente").src="";
+      document.getElementById("fotoVice").src="";
+    }
+  }
+}
+
+function branco(){
+  numero="";
+  votoBranco=true;
+  document.getElementById("n1").innerText="";
+  document.getElementById("n2").innerText="";
+  document.getElementById("nome").innerText="VOTO EM BRANCO";
+  document.getElementById("vice").innerText="";
+  document.getElementById("partido").innerText="";
+  document.getElementById("fotoPresidente").src="";
+  document.getElementById("fotoVice").src="";
+}
+
+function corrige(){
+  numero="";
+  votoBranco=false;
+  document.getElementById("n1").innerText="";
+  document.getElementById("n2").innerText="";
+  document.getElementById("nome").innerText="";
+  document.getElementById("vice").innerText="";
+  document.getElementById("partido").innerText="";
+  document.getElementById("fotoPresidente").src="";
+  document.getElementById("fotoVice").src="";
+}
+
+function confirma(){
+  if(votoBranco){
+    votos["branco"]++;
+  } else if(numero.length===2){
+    if(candidatos[numero]){
+      votos[numero]++;
+    } else {
+      votos["nulo"]++;
+    }
+  }
+  document.getElementById("fim").style.display="flex";
+  document.getElementById("somUrna").play();
+  setTimeout(()=>{document.getElementById("fim").style.display="none";corrige();},2000);
+}
+
+function mostrarResultados(){
+  let resultado="RESULTADOS:\n";
+  for(let num in votos){
+    resultado+=num+" = "+votos[num]+" votos\n";
+  }
+  alert(resultado);
+}
+</script>
